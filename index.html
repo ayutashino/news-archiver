@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>News Archiver</title>
+    <meta name="description" content="任意の分野の最新ニュースをAIが毎日キュレーション。深掘り対話・ブログ記事生成・Wordエクスポート対応。" />
+
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1D9E75" />
+
+    <!-- iOS Safari 用 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="News Archiver" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+        background: #f6f6f3;
+        color: #1a1a18;
+        -webkit-font-smoothing: antialiased;
+        /* iOS のセーフエリア対応 */
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background: #1a1a18; color: #f0efe8; }
+      }
+      /* タップ時の青色ハイライトを消す */
+      * { -webkit-tap-highlight-color: transparent; }
+      /* iOS PWAでのスクロールバウンスを抑える */
+      html { overscroll-behavior: contain; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Service Worker 登録
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(err => console.log("SW failed:", err));
+        });
+      }
+    </script>
+  </body>
+</html>
